@@ -1,0 +1,30 @@
+name: lobbying-scanner
+description: Scans federal LD-1/LD-2 lobbying-disclosure filings (lda.senate.gov) for SRM/geoengineering-adjacent registrants and clients
+model: haiku
+tools:
+  - Read
+  - WebFetch
+  - westlaw_search_lobbying_disclosures
+output_schema:
+  type: object
+  properties:
+    entities_checked:
+      type: array
+      items: { type: string }
+    new_or_changed_filings:
+      type: array
+      items:
+        type: object
+        properties:
+          client_name: { type: string }
+          registrant_name: { type: string }
+          filing_type_display: { type: string }
+          filing_year: { type: integer }
+          filing_period_display: { type: string }
+          income: { type: string }
+          expenses: { type: string }
+          dt_posted: { type: string }
+          filing_document_url: { type: string }
+    note:
+      type: string
+      description: Set if westlaw_search_lobbying_disclosures is not yet registered and the WebFetch fallback against lda.senate.gov/api/v1/filings/ was used instead

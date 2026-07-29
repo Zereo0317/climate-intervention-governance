@@ -1,0 +1,37 @@
+{
+  "_PLACEHOLDER_westlaw_classic": {
+    "status": "NOT YET AVAILABLE -- honest placeholder, not a working server entry",
+    "what_used_to_be_here": "A 'Westlaw Classic' stdio MCP server (`python -m westlaw_mcp`, cwd `${CLAUDE_PLUGIN_ROOT}/../westlaw-mcp`) wrapping CourtListener, Congress.gov, Federal Register, eCFR, EUR-Lex, SEC EDGAR, LegiScan, Senate LDA, and the ICJ document archive.",
+    "why_it_is_gone": "That server lived in `../westlaw-mcp`, a sibling folder in this plugin's old monorepo (Legal-Engineering-System). This is now a standalone repo with no such sibling on disk, so that `cwd` path would not resolve -- pointing at it would be a broken reference, not a working integration.",
+    "confirmed_2026_07_29": "The underlying legal-research toolset is not exposed as a cloud-reachable MCP endpoint anywhere yet. It currently exists only as an internal stdio subprocess inside a different system (service-system/deep-research-orchestrator), which this repo has no access to and should not assume is reachable.",
+    "founder_follow_up_needed": "Standing up a real, cloud-reachable westlaw-mcp-equivalent endpoint (or vendoring the client code directly into this repo) is an open item for the founder. Once that exists, replace this entire key with a proper mcpServers entry -- see README.md's 'MCP Wiring' section and CLAUDE.md for the full context.",
+    "current_fallback": "Every skill that would have used this server (state-legislature-tracker, moratorium-movement-tracker, icj-customary-law-tracker, multilateral-instrument-tracker, patent-landscape-mapper) already documents a web_search / web_fetch / exa fallback path -- that fallback is the default path in this repo today, not an edge case. The userConfig keys in .claude-plugin/plugin.json (COURTLISTENER_API_KEY etc.) are kept and still safe to set; they simply have no consumer yet."
+  },
+  "mcpServers": {
+    "vaquill-legal": {
+      "type": "http",
+      "url": "https://mcp.vaquill.com/sse",
+      "description": "Vaquill AI -- semantic search across 8M+ US federal/state court opinions, USC, and CFR."
+    },
+    "auslaw": {
+      "command": "npx",
+      "args": ["-y", "auslaw-mcp"],
+      "description": "AustLII -- Australian case law and legislation with PDF OCR support."
+    },
+    "exa": {
+      "type": "sse",
+      "url": "https://mcp.exa.ai/sse",
+      "description": "Exa AI search -- finds NGO publications, expert commentary, law firm publications, academic papers, and regulatory news on SRM/solar-geoengineering governance across any language."
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "description": "Web content retrieval -- reads any URL and converts to clean text. Used for CBD Secretariat decision text, state-legislature bill pages, national permitting-authority notices, NGO/monitor reports (SRM360, Geoengineering Monitor, CIEL), and lobbying-disclosure filings (lda.senate.gov) that a plain web search summary would not capture in full."
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "description": "Structured multi-step reasoning for multi-jurisdiction comparisons (e.g. CBD-party status x national permitting status x state-level bans) and for working through genuinely disputed treaty-applicability questions (ENMOD, ICJ Advisory Opinion reach) without collapsing a [D]isputed claim into a flat conclusion."
+    }
+  }
+}

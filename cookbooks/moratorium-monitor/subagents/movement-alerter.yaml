@@ -1,0 +1,23 @@
+name: movement-alerter
+description: Synthesizes signatory-growth, camp-position, position-statement, and lobbying-disclosure signals into dated, severity-tagged stakeholder-movement alerts
+model: haiku
+tools:
+  - Read
+  - Grep
+output_schema:
+  type: object
+  properties:
+    alerts:
+      type: array
+      items:
+        type: object
+        properties:
+          severity: { type: string, enum: [critical, high, medium, low] }
+          alert_type:
+            type: string
+            enum: [signatory_milestone, country_support_change, camp_position_shift, camp_contradiction, new_ngo_position_statement, camp_stance_change, notable_lobbying_activity, source_unreachable]
+          summary: { type: string }
+          affected_camps: { type: array, items: { type: string } }
+          confidence: { type: string, enum: [V, S, D, I] }
+          recommended_action: { type: string }
+          source: { type: string }

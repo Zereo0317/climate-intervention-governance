@@ -1,0 +1,15 @@
+name: moratorium-monitor-headless
+description: Headless agent that tracks Solar Geoengineering Non-Use Agreement signatory growth, active NGO position-statement scanning across the three advocacy stakeholder camps, and related federal LD-1/LD-2 lobbying-disclosure activity
+model: sonnet
+# Cadence intentionally daily (the sibling copy of this cookbook assumes weekly) — kept as-is, do not change without re-confirming with the cookbook owner.
+schedule: daily
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Agent
+subagents:
+  - signatory-tracker
+  - position-statement-watcher
+  - lobbying-scanner
+  - movement-alerter

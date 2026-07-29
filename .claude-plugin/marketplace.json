@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "climate-intervention-governance",
+  "version": "0.3.0",
+  "description": "Neutral regulatory and governance-intelligence tracking for solar radiation management (SRM) and related climate-intervention technologies -- CBD moratorium status, the US state-legislature permitting/ban patchwork, national permitting scans, multilateral/customary-international-law (ICJ) exposure, patent landscape, liability/insurance tracking, and company-exposure dossiers. Research notes only; not legal advice.",
+  "owner": {
+    "name": "Zereo",
+    "email": "zereo@seges.ai"
+  },
+  "plugins": [
+    {
+      "name": "climate-intervention-governance",
+      "displayName": "Climate Intervention Governance",
+      "source": "./",
+      "category": "legal",
+      "description": "Regulatory, legal, and governance intelligence for solar radiation management (SRM) and related climate-intervention technologies -- stratospheric aerosol injection, marine cloud brightening, and adjacent albedo-modification approaches. Tracks the CBD moratorium, the fast-moving US state-legislature permitting/ban patchwork, national permitting status, and multilateral/customary-international-law exposure across jurisdictions. A neutral governance-intelligence layer -- not an advocacy tool for or against deployment -- built to serve SRM operators, reinsurers, environmental law practices, and multilateral/Global-South stakeholders alike with sourced, confidence-tagged analysis. Research notes only; not a substitute for qualified legal counsel in any relevant jurisdiction.",
+      "author": {
+        "name": "Zereo"
+      }
+    }
+  ]
+}

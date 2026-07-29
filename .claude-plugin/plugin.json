@@ -49,6 +49,11 @@
       "type": "string",
       "description": "Optional Senate LDA (Lobbying Disclosure Act) API key -- lda.senate.gov/api/register/. The LDA.gov API works fully unauthenticated (15 req/min); a free key raises the throttle to 120 req/min. Used by the moratorium-movement-tracker and company-exposure-dossier skills.",
       "required": false
+    },
+    "VAQUILL_API_KEY": {
+      "type": "string",
+      "description": "API key for Vaquill AI statute search (US Code, CFR, and 52 state/territory codes -- not case law) -- sign up at app.vaquill.ai. NOTE: not yet wired into .mcp.json -- see the _PLACEHOLDER_vaquill_legal entry there for the uvx-based server config to restore once this is set.",
+      "required": false
     }
   }
 }

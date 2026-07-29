@@ -85,10 +85,9 @@ underwriting, or disclosure decision.
 - 🔌 _A Claude Code plugin — 12 skills, hooks, and cookbooks, installable from this
   repo's own marketplace (see [Quickstart](#quickstart))._
 - 🌐 _A standard MCP toolchain — the servers wired into [`.mcp.json`](.mcp.json) (Exa
-  search, a web-fetch reader, sequential-thinking, AustLII Australian case law, and
-  Vaquill AI US case/statute search) are ordinary protocol-level MCP servers, usable from
-  Claude Desktop, Cursor, or any other MCP-compatible client — not exclusive to Claude
-  Code. See [MCP Wiring](#mcp-wiring)._
+  search, a web-fetch reader, sequential-thinking, and AustLII Australian case law) are
+  ordinary protocol-level MCP servers, usable from Claude Desktop, Cursor, or any other
+  MCP-compatible client — not exclusive to Claude Code. See [MCP Wiring](#mcp-wiring)._
 
 ## Quickstart
 
@@ -186,19 +185,18 @@ This plugin's native fit. Beyond the 12 skills above, it ships:
 
 ### Any MCP Client
 
-[`.mcp.json`](.mcp.json) wires in five servers that speak plain MCP — nothing about them
+[`.mcp.json`](.mcp.json) wires in four servers that speak plain MCP — nothing about them
 is Claude-Code-specific, so any MCP-compatible host (Claude Desktop, Cursor, etc.) can
 point at the same config:
 
 | Server | Transport | Purpose |
 |---|---|---|
-| `vaquill-legal` | remote (SSE) | Vaquill AI — semantic search across 8M+ US federal/state court opinions, USC, and CFR |
 | `exa` | remote (SSE) | Exa AI search — NGO publications, expert commentary, law-firm publications, academic papers, regulatory news, any language |
 | `fetch` | local (`uvx mcp-server-fetch`) | Reads any URL and converts it to clean text — CBD Secretariat decisions, bill pages, permitting-authority notices, NGO/monitor reports |
-| `auslaw` | local (`npx auslaw-mcp`) | AustLII — Australian case law and legislation, with PDF OCR |
+| `auslaw` | local (`npx github:russellbrenner/jurisd`) | AustLII — Australian case law and legislation, with PDF OCR |
 | `sequential-thinking` | local (`npx @modelcontextprotocol/server-sequential-thinking`) | Structured multi-step reasoning for multi-jurisdiction comparisons and genuinely disputed treaty-applicability questions |
 
-See [MCP Wiring](#mcp-wiring) for the one server that **isn't** live yet, and why.
+See [MCP Wiring](#mcp-wiring) for the two servers that **aren't** live yet, and why.
 
 ## Examples
 
@@ -287,12 +285,15 @@ Agent response (condensed):
 
 ## MCP Wiring
 
-Five servers in [`.mcp.json`](.mcp.json) are live standard MCP servers (see the table in
-[Use with AI Agents](#use-with-ai-agents)). A sixth — the shared **"Westlaw Classic"**
-legal-research wrapper (CourtListener, Congress.gov, Federal Register, eCFR, EUR-Lex, SEC
-EDGAR, LegiScan, Senate LDA, ICJ archive) — is **not currently wired in**, and
-`.mcp.json` says so explicitly via a `_PLACEHOLDER_westlaw_classic` documentation key
-rather than a broken path or a silently-dropped integration.
+Four servers in [`.mcp.json`](.mcp.json) are live standard MCP servers (see the table in
+[Use with AI Agents](#use-with-ai-agents)). Two more are documented placeholders, not
+working servers — pointing either at a broken path or a silently-wrong URL would be worse
+than being upfront that they aren't wired in yet.
+
+**Westlaw Classic** — the shared legal-research wrapper (CourtListener, Congress.gov,
+Federal Register, eCFR, EUR-Lex, SEC EDGAR, LegiScan, Senate LDA, ICJ archive) — is
+**not currently wired in**, and `.mcp.json` says so explicitly via a
+`_PLACEHOLDER_westlaw_classic` documentation key.
 
 **Why:** this plugin was extracted from a monorepo where that server lived in a sibling
 `westlaw-mcp` folder (`../westlaw-mcp`, shared with two other plugins). That folder isn't
@@ -310,6 +311,17 @@ related API-key fields in [`.claude-plugin/plugin.json`](.claude-plugin/plugin.j
 and safe to configure now — they'll be picked up automatically once a real endpoint
 exists. Standing one up is an open item for the maintainer; see [`CLAUDE.md`](CLAUDE.md)
 for the full context.
+
+**Vaquill AI** is the second placeholder, added 2026-07-29. A previous `vaquill-legal`
+entry pointed at `https://mcp.vaquill.com/sse`, which never resolved — and even corrected
+to the right domain, that URL shape was wrong: Vaquill's real hosted product
+([vaquill.ai/mcp](https://www.vaquill.ai/mcp)) is a local `uvx vaquill-mcp` package
+authenticated with a `VAQUILL_API_KEY` from app.vaquill.ai, not a bare HTTP/SSE URL. It
+also covers the US Code/CFR/52 state codes only — not the "8M+ court opinions" the old
+description claimed. `.mcp.json`'s `_PLACEHOLDER_vaquill_legal` key has the exact entry to
+restore once a key exists; `VAQUILL_API_KEY` is now scaffolded in `plugin.json`'s
+`userConfig` the same way the Westlaw-related keys are. No skill or agent in this repo
+depends on it by name.
 
 **Also note:** some `skills/*/SKILL.md` and `references/*.md` files still contain
 design-provenance mentions of this plugin's old monorepo siblings (`cross-border-wealth`,

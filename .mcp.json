@@ -7,16 +7,19 @@
     "founder_follow_up_needed": "Standing up a real, cloud-reachable westlaw-mcp-equivalent endpoint (or vendoring the client code directly into this repo) is an open item for the founder. Once that exists, replace this entire key with a proper mcpServers entry -- see README.md's 'MCP Wiring' section and CLAUDE.md for the full context.",
     "current_fallback": "Every skill that would have used this server (state-legislature-tracker, moratorium-movement-tracker, icj-customary-law-tracker, multilateral-instrument-tracker, patent-landscape-mapper) already documents a web_search / web_fetch / exa fallback path -- that fallback is the default path in this repo today, not an edge case. The userConfig keys in .claude-plugin/plugin.json (COURTLISTENER_API_KEY etc.) are kept and still safe to set; they simply have no consumer yet."
   },
+  "_PLACEHOLDER_vaquill_legal": {
+    "status": "NOT YET AVAILABLE -- honest placeholder, not a working server entry",
+    "what_used_to_be_here": "A \"vaquill-legal\" entry wired as { \"type\": \"http\", \"url\": \"https://mcp.vaquill.com/sse\" }, described as hosted semantic search across 8M+ US federal/state court opinions, USC, and CFR.",
+    "why_it_is_gone": "That URL never resolved (DNS failure, verified 2026-07-29) -- and even pointed at the right domain, the shape was wrong. Vaquill's actual hosted product (per https://www.vaquill.ai/mcp) is a local package invoked as `uvx vaquill-mcp`, authenticated via a VAQUILL_API_KEY env var from app.vaquill.ai, not a bare HTTP/SSE URL a client can just point at. The old description also overstated coverage -- Vaquill's documented product covers only the US Code, CFR, and 52 state/territory statute codes, not case law/court opinions.",
+    "confirmed_2026_07_29": "No skill or agent file in this repo references \"vaquill\" by name (verified by grep) -- only this file, plugin.json's userConfig, and README.md's server table/prose mentioned it, all corrected together in the same pass that added this placeholder.",
+    "founder_follow_up_needed": "Sign up at app.vaquill.ai for a real VAQUILL_API_KEY (now scaffolded in .claude-plugin/plugin.json's userConfig), then restore: \"vaquill-legal\": { \"command\": \"uvx\", \"args\": [\"vaquill-mcp\"], \"env\": { \"VAQUILL_API_KEY\": \"${VAQUILL_API_KEY}\" }, \"description\": \"Vaquill AI -- semantic search across the US Code, CFR, and 52 state/territory statute codes (statutes only, not case law)\" }. Never point this at a guessed or unverified URL in the meantime.",
+    "current_fallback": "For US case law and statute research, this plugin's `exa` and `fetch` servers plus web search remain available -- the same degrade-gracefully pattern the westlaw placeholder above uses."
+  },
   "mcpServers": {
-    "vaquill-legal": {
-      "type": "http",
-      "url": "https://mcp.vaquill.com/sse",
-      "description": "Vaquill AI -- semantic search across 8M+ US federal/state court opinions, USC, and CFR."
-    },
     "auslaw": {
       "command": "npx",
-      "args": ["-y", "auslaw-mcp"],
-      "description": "AustLII -- Australian case law and legislation with PDF OCR support."
+      "args": ["-y", "github:russellbrenner/jurisd"],
+      "description": "AustLII -- Australian case law and legislation with PDF OCR support (upstream project renamed auslaw-mcp -> jurisd by its author and never published to npm; installed directly from GitHub)."
     },
     "exa": {
       "type": "sse",

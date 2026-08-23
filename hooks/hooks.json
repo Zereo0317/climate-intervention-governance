@@ -1,0 +1,27 @@
+{
+  "description": "Climate Intervention Governance plugin hooks for privacy/sensitivity classification and session initialization",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Climate Intervention Governance session initialized -- research notes only, not legal advice'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|WebFetch|mcp__*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/privacy-check.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

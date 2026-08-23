@@ -1,0 +1,59 @@
+{
+  "name": "climate-intervention-governance",
+  "displayName": "Climate Intervention Governance",
+  "version": "0.3.0",
+  "license": "MIT",
+  "description": "Regulatory, legal, and governance intelligence for solar radiation management (SRM) and related climate-intervention technologies -- stratospheric aerosol injection, marine cloud brightening, and adjacent albedo-modification approaches. Tracks the CBD moratorium, the fast-moving US state-legislature permitting/ban patchwork, national permitting status, and multilateral/customary-international-law exposure across jurisdictions. A neutral governance-intelligence layer -- not an advocacy tool for or against deployment -- built to serve SRM operators, reinsurers, environmental law practices, and multilateral/Global-South stakeholders alike with sourced, confidence-tagged analysis. Research notes only; not a substitute for qualified legal counsel in any relevant jurisdiction.",
+  "author": {
+    "name": "Zereo0317"
+  },
+  "homepage": "https://github.com/Zereo0317/climate-intervention-governance",
+  "repository": "https://github.com/Zereo0317/climate-intervention-governance",
+  "categories": [
+    "legal",
+    "climate",
+    "environmental-law",
+    "geoengineering",
+    "solar-radiation-management",
+    "regulatory-intelligence",
+    "governance",
+    "research"
+  ],
+  "capabilities": {
+    "skills": true,
+    "agents": true,
+    "hooks": true,
+    "mcp": true
+  },
+  "userConfig": {
+    "COURTLISTENER_API_KEY": {
+      "type": "string",
+      "description": "CourtListener API key for US case law research -- free at courtlistener.com/help/api/. Useful for any future SRM-related US litigation. NOTE: this key has no server to consume it yet in this standalone repo -- it was originally passed to a shared 'westlaw-mcp' server that lived alongside this plugin in its old monorepo. That server is not included here and has no cloud-reachable replacement yet (see .mcp.json's placeholder entry and README.md's MCP Wiring section). Safe to set now; it will be picked up automatically once a real endpoint is wired in.",
+      "required": false
+    },
+    "CONGRESS_API_KEY": {
+      "type": "string",
+      "description": "Congress.gov API key for US federal legislation -- free at api.congress.gov/sign-up/ (tracks bills like the Clear Skies Act, H.R. 4403)",
+      "required": false
+    },
+    "SEC_EDGAR_EMAIL": {
+      "description": "Email address for SEC EDGAR API rate limit identification (for publicly traded reinsurers, parent companies, or SRM-adjacent entities with SEC filings)",
+      "required": false
+    },
+    "LEGISCAN_API_KEY": {
+      "type": "string",
+      "description": "LegiScan API key for tracking US state-legislature bills -- free tier at legiscan.com/legiscan. Needed for the state-legislature bill tracker (the single highest-value, fastest-moving regulatory layer identified in the 2026-07-21 research -- TN/FL/LA bans, ~37 states with active 2026-session bills). Until this is configured, that skill falls back to WebFetch against public trackers.",
+      "required": false
+    },
+    "LDA_API_KEY": {
+      "type": "string",
+      "description": "Optional Senate LDA (Lobbying Disclosure Act) API key -- lda.senate.gov/api/register/. The LDA.gov API works fully unauthenticated (15 req/min); a free key raises the throttle to 120 req/min. Used by the moratorium-movement-tracker and company-exposure-dossier skills.",
+      "required": false
+    },
+    "VAQUILL_API_KEY": {
+      "type": "string",
+      "description": "API key for Vaquill AI statute search (US Code, CFR, and 52 state/territory codes -- not case law) -- sign up at app.vaquill.ai. NOTE: not yet wired into .mcp.json -- see the _PLACEHOLDER_vaquill_legal entry there for the uvx-based server config to restore once this is set.",
+      "required": false
+    }
+  }
+}

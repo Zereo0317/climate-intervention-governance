@@ -1,0 +1,14 @@
+logs/*
+!logs/.gitkeep
+*.pyc
+__pycache__/
+.env
+*.log
+node_modules/
+.DS_Store
+.vscode/
+.idea/
+
+# Claude Code (local session state; never track)
+.claude/
+

@@ -1,0 +1,66 @@
+name: signatory-tracker
+description: Tracks Solar Geoengineering Non-Use Agreement signatory/country growth (aggregate, plus three separately-diffed sub-pools — academic/scholar signatories, civil-society sign-on, public-agency statements — each computing delta_since_last_snapshot) and the three NGO/advocacy stakeholder camps' latest public positions
+model: haiku
+tools:
+  - WebSearch
+  - WebFetch
+  - Read
+output_schema:
+  type: object
+  properties:
+    snapshot_date: { type: string }
+    nua_snapshot:
+      type: object
+      properties:
+        signatory_count: { type: integer }
+        country_count: { type: integer }
+        as_of_date: { type: string }
+        confidence: { type: string, enum: [V, S, D, I] }
+        source_url: { type: string }
+    academic_signatories:
+      type: object
+      properties:
+        count: { type: integer }
+        countries_represented: { type: integer }
+        delta_since_last_snapshot: { type: integer }
+        source_url: { type: string }
+        confidence: { type: string, enum: [V, S, D, I] }
+    civil_society_signon:
+      type: object
+      properties:
+        count: { type: integer }
+        delta_since_last_snapshot: { type: integer }
+        source_url: { type: string }
+        confidence: { type: string, enum: [V, S, D, I] }
+    public_agency_statements:
+      type: array
+      items:
+        type: object
+        properties:
+          body: { type: string }
+          statement_type: { type: string, enum: [new, reaffirmed, reported] }
+          date: { type: string }
+          source_url: { type: string }
+          confidence: { type: string, enum: [V, S, D, I] }
+    country_level_support:
+      type: array
+      items:
+        type: object
+        properties:
+          country_or_bloc: { type: string }
+          forum: { type: string }
+          statement_summary: { type: string }
+          date: { type: string }
+          confidence: { type: string, enum: [V, S, D, I] }
+          source_url: { type: string }
+    camp_positions:
+      type: array
+      items:
+        type: object
+        properties:
+          camp: { type: string, enum: [abolitionist, moderate-conditional, research-engagement, bridging-unclassified] }
+          stakeholder: { type: string }
+          position_summary: { type: string }
+          last_confirmed_date: { type: string }
+          confidence: { type: string, enum: [V, S, D, I] }
+          source_url: { type: string }

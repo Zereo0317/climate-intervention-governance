@@ -1,0 +1,24 @@
+name: position-statement-watcher
+description: Scans CIEL, ETC Group (Geoengineering Monitor), and Union of Concerned Scientists for new or changed SRM position statements; classifies each into the abolitionist vs. moderate-conditional camp so the distinction is never flattened downstream
+model: haiku
+tools:
+  - WebSearch
+  - WebFetch
+output_schema:
+  type: object
+  properties:
+    statements:
+      type: array
+      items:
+        type: object
+        properties:
+          organization: { type: string, enum: [CIEL, ETC Group, Union of Concerned Scientists, other] }
+          camp: { type: string, enum: [abolitionist, moderate-conditional, research-engagement, bridging-unclassified] }
+          statement_summary: { type: string }
+          stance_on_deployment: { type: string }
+          stance_on_research: { type: string }
+          names_company_or_jurisdiction: { type: string }
+          date: { type: string }
+          source_url: { type: string }
+          is_new_since_last_scan: { type: boolean }
+          confidence: { type: string, enum: [V, S, D, I] }

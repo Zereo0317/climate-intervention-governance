@@ -18,13 +18,13 @@
   "mcpServers": {
     "auslaw": {
       "command": "npx",
-      "args": ["-y", "github:russellbrenner/jurisd"],
-      "description": "AustLII -- Australian case law and legislation with PDF OCR support (upstream project renamed auslaw-mcp -> jurisd by its author and never published to npm; installed directly from GitHub)."
+      "args": ["-y", "jurisd@0.5.0"],
+      "description": "AustLII -- Australian case law and legislation with PDF OCR support (upstream project renamed auslaw-mcp -> jurisd by its author). Pinned to a reviewed npm release rather than always-latest-from-GitHub, updated 2026-08-23 after confirming jurisd is now published to npm (contrary to this entry's earlier note). Community/solo-maintained, pre-1.0, not affiliated with or endorsed by AustLII, no better-established Australian legal-research MCP server exists as of this date, see exa/fetch fallback below and each skill's own tool-fallback table if this server is ever removed."
     },
     "exa": {
-      "type": "sse",
-      "url": "https://mcp.exa.ai/sse",
-      "description": "Exa AI search -- finds NGO publications, expert commentary, law firm publications, academic papers, and regulatory news on SRM/solar-geoengineering governance across any language."
+      "type": "http",
+      "url": "https://mcp.exa.ai/mcp",
+      "description": "Exa AI search -- finds NGO publications, expert commentary, law firm publications, academic papers, and regulatory news on SRM/solar-geoengineering governance across any language. Works unauthenticated on Exa's free/rate-limited tier; set EXA_API_KEY (from dashboard.exa.ai/api-keys) as an optional header for higher limits. Updated 2026-08-23 from the old /sse endpoint after Exa migrated and the MCP spec formally deprecated legacy HTTP+SSE transport (2026-07-28 spec update)."
     },
     "fetch": {
       "command": "uvx",

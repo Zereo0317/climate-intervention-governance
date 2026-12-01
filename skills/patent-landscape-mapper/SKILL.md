@@ -13,7 +13,7 @@ argument-hint: '[technology or technique | company/assignee name | "map the SRM 
 tools:
   - web_search
   - web_fetch
-  - westlaw_search_patents
+  - case-law-search_search_patents
 categories:
   - intellectual-property
   - competitive-intelligence
@@ -62,7 +62,7 @@ Maps the patent family for a solar radiation management (SRM) technology or a sp
 
    **Classification shortcut.** SRM/weather-modification patents cluster under CPC **A01G15/00**, "Devices or methods for influencing weather conditions" [V — CPC hierarchy + consistent classification on Google Patents results]. Filtering by this code plus SRM-specific keywords is a faster first pass than keyword search alone, but it is over-inclusive (cloud seeding for rainmaking shares the same code) — always add a technique keyword filter.
 
-4. **Search protocol.** `westlaw_search_patents` (this plugin's shared westlaw-mcp server) is now the primary lookup for Google Patents — free, no key, structured results (title, snippet, priority/filing/publication/grant dates, inventor, assignee, publication number, direct PDF link), with `inventor`/`assignee`/`country`/`before`/`after`/`status`/`patent_type` filters plus a `publication_number` exact-match mode. It can return a retryable rate-limit error after rapid repeated calls — that's the endpoint's own documented behavior (Google's automated-query interstitial), not a bug; back off rather than treating it as a dead source. No dedicated MCP tool exists for Espacenet or USPTO Patent Public Search — use `web_search` / `web_fetch` directly against those two. Run all three sources; they disagree often enough (family grouping, legal-status lag) that a single source is not sufficient for anything load-bearing:
+4. **Search protocol.** `case-law-search_search_patents` (this plugin's shared westlaw-mcp server) is now the primary lookup for Google Patents — free, no key, structured results (title, snippet, priority/filing/publication/grant dates, inventor, assignee, publication number, direct PDF link), with `inventor`/`assignee`/`country`/`before`/`after`/`status`/`patent_type` filters plus a `publication_number` exact-match mode. It can return a retryable rate-limit error after rapid repeated calls — that's the endpoint's own documented behavior (Google's automated-query interstitial), not a bug; back off rather than treating it as a dead source. No dedicated MCP tool exists for Espacenet or USPTO Patent Public Search — use `web_search` / `web_fetch` directly against those two. Run all three sources; they disagree often enough (family grouping, legal-status lag) that a single source is not sufficient for anything load-bearing:
 
    | Source | URL | Strength | Weakness |
    |---|---|---|---|

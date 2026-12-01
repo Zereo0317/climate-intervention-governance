@@ -13,7 +13,7 @@ description: >
   grade 50-state search.
 argument-hint: '[state name | "all 50 states" | "suggest"] [optional: status filter, e.g. "enacted only"]'
 tools:
-  - westlaw_search_state_legislation
+  - case-law-search_search_state_legislation
   - web_search
   - web_fetch
 categories:
@@ -41,8 +41,8 @@ fresh `web_search`" -- this skill is what makes that search structured and repea
 **Implementation note:** the Python client this skill is designed around lives at
 `westlaw-mcp/westlaw_mcp/clients/state_legislature.py`. It follows the same optional-API-
 key pattern as `congress.py` (`CONGRESS_API_KEY`), using `LEGISCAN_API_KEY` instead. It is
-now wired into `server.py` as MCP tool `westlaw_search_state_legislation` (registered by
-the registration pass), matching the `westlaw_*` naming convention every other tool in
+now wired into `server.py` as MCP tool `case-law-search_search_state_legislation` (registered by
+the registration pass), matching the `case-law-search_*` naming convention every other tool in
 that file uses -- prefer that tool over calling the client module directly. If the tool
 is ever unavailable in a given session, fall back to this skill's data-gathering steps
 with `web_search` / `web_fetch`. The client's docstring and this file are kept in sync;
@@ -281,7 +281,7 @@ uses for `CONGRESS_API_KEY` in this same client directory:
 - **Env var**: `LEGISCAN_API_KEY` -- declared as an optional `userConfig` field in
   `climate-intervention-governance/.claude-plugin/plugin.json` and wired into
   `.mcp.json`'s env passthrough alongside `COURTLISTENER_API_KEY`, `CONGRESS_API_KEY`, and
-  `SEC_EDGAR_EMAIL`. The tool itself (`westlaw_search_state_legislation`) is registered in
+  `SEC_EDGAR_EMAIL`. The tool itself (`case-law-search_search_state_legislation`) is registered in
   `server.py` and works with or without the key -- without it, `search_state_bills()`
   falls back to the hand-verified seed table below.
 - **What it unlocks**: a real, structured, full-text search (`op=getSearch`) across all 50

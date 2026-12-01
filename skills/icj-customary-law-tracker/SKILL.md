@@ -8,15 +8,15 @@ description: >
   management (SRM) deployment. Fills the gap left by the plugin's existing case-law coverage
   (CourtListener US-only, Westlaw Classic, Taiwan Judicial Yuan, Singapore eLitigation), which
   has no international-tribunal source. Uses the icj_cij.py connector, now registered in the
-  shared MCP server as westlaw_search_icj / westlaw_get_icj_case, and the case-research
+  shared MCP server as case-law-search_search_icj / case-law-search_get_icj_case, and the case-research
   routing-table row added alongside it. Also briefs the companion ITLOS (21 May 2024, UNCLOS
   marine-pollution) and IACtHR (OC-32/25, jus cogens / rights-of-nature) climate advisory
   opinions as adjacent-but-distinct precedent -- reference depth, not full atlas-entry depth,
   and outside this skill's ICJ-specific connector.
 argument-hint: '[case number | AO/judgment title | customary-international-law question | "search <query>"]'
 tools:
-  - westlaw_search_icj
-  - westlaw_get_icj_case
+  - case-law-search_search_icj
+  - case-law-search_get_icj_case
   - web_search
 categories:
   - research
@@ -57,8 +57,8 @@ A standalone client, `westlaw-mcp/westlaw_mcp/clients/icj_cij.py`, has been buil
 search at `/index.php/advanced-search` and per-case pages at `/case/{n}`) -- there is no
 formal REST or SPARQL API for the ICJ the way EUR-Lex has its CELLAR endpoint
 (`cross-border-wealth`'s `eurlex.py` is the structural template this client follows). It is
-now registered in `server.py` as `@mcp.tool()`s `westlaw_search_icj` and
-`westlaw_get_icj_case` (registration pass, confirmed via import + tool-count check). Prefer
+now registered in `server.py` as `@mcp.tool()`s `case-law-search_search_icj` and
+`case-law-search_get_icj_case` (registration pass, confirmed via import + tool-count check). Prefer
 those tools first; if a session's MCP server is on an older build without them, fall back to
 `web_search` and, where this plugin's own `.mcp.json`-registered `fetch` MCP server is
 available, directly fetch `icj-cij.org` URLs with it.
@@ -91,10 +91,10 @@ type to primary/fallback tools. The registration pass added these two rows there
 
 | Query Type | Primary Tool | Fallback |
 |---|---|---|
-| ICJ advisory opinions & judgments (search) | `westlaw_search_icj` | `web_search` (`site:icj-cij.org`) or the `fetch` MCP directly against `icj-cij.org/index.php/advanced-search` |
-| ICJ case full record (opinions, declarations, orders for one case) | `westlaw_get_icj_case` | `web_search` + `fetch` on `icj-cij.org/case/{case_number}` |
-| International/customary law, non-ICJ tribunals (ITLOS, PCA, regional human-rights courts) | *(out of scope for this connector -- flag and fall back)* | `westlaw_classic_search` → `web_search` |
-| Customary-international-law / opinio juris questions an ICJ AO bears on | `westlaw_search_icj` results cross-referenced against ARSIWA (Articles on Responsibility of States for Internationally Wrongful Acts, ILC 2001) commentary | `web_search` |
+| ICJ advisory opinions & judgments (search) | `case-law-search_search_icj` | `web_search` (`site:icj-cij.org`) or the `fetch` MCP directly against `icj-cij.org/index.php/advanced-search` |
+| ICJ case full record (opinions, declarations, orders for one case) | `case-law-search_get_icj_case` | `web_search` + `fetch` on `icj-cij.org/case/{case_number}` |
+| International/customary law, non-ICJ tribunals (ITLOS, PCA, regional human-rights courts) | *(out of scope for this connector -- flag and fall back)* | `case-law-search` → `web_search` |
+| Customary-international-law / opinio juris questions an ICJ AO bears on | `case-law-search_search_icj` results cross-referenced against ARSIWA (Articles on Responsibility of States for Internationally Wrongful Acts, ILC 2001) commentary | `web_search` |
 | Applying an ICJ holding to a technology/domain the opinion doesn't name (e.g., SRM) | model synthesis, mandatorily tagged `[I] Inferred / advocacy interpretation` -- never presented as a holding | N/A -- this is a judgment call, not a lookup (see step 6) |
 
 ## Instructions
@@ -115,7 +115,7 @@ type to primary/fallback tools. The registration pass added these two rows there
      did not decide. **Flag (d) as the highest-risk-of-overclaiming category** and handle it
      under step 6, never by answering as if it were (a).
 
-3. **Route to tools** per the table above. Prefer `westlaw_search_icj` / `westlaw_get_icj_case`
+3. **Route to tools** per the table above. Prefer `case-law-search_search_icj` / `case-law-search_get_icj_case`
    as primary. If those tools are unavailable in a given session, fall back to `web_search`
    scoped to `site:icj-cij.org` plus general search, and use the `fetch` MCP (registered in
    this plugin's `.mcp.json`) to pull the specific `icj-cij.org` page once a candidate URL is
@@ -272,7 +272,7 @@ climate-obligation advisory opinions in the same eighteen-month window, and both
 background for SRM-governance research even though **neither one names SRM or geoengineering
 either** (same caveat as the ICJ AO above -- not independently re-verified paragraph-by-paragraph
 against the primary text, so treat "silent on SRM" as a strong working assumption rather than a
-pinpoint-cited negative). Both sit **outside `westlaw_search_icj` / `westlaw_get_icj_case`'s
+pinpoint-cited negative). Both sit **outside `case-law-search_search_icj` / `case-law-search_get_icj_case`'s
 scope** -- that connector only reaches `icj-cij.org`, per the "International/customary law,
 non-ICJ tribunals (ITLOS, PCA, regional human-rights courts)" row already in the routing table
 above -- so route requests about either one to `web_search` scoped to the tribunal's own domain,

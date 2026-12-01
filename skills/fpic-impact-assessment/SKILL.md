@@ -11,8 +11,8 @@ description: >
   not a compliance certification.
 argument-hint: '[SRM project or site | experiment/deployment plan | "full assessment"]'
 tools:
-  - westlaw_search_cases
-  - westlaw_unified_search
+  - case-law-search_search_cases
+  - case-law-search_unified_search
   - web_search
   - web_fetch
 categories:

@@ -85,7 +85,7 @@
 > live SRM360 tracker (srm360.org/us-bans/) or GeoLawWatch (geolawwatch.com/summary) and recount, or
 > (b) attribute the number explicitly to SRM360 rather than presenting it as this dataset's own count.
 
-**No MCP client in this plugin covers state legislatures.** `westlaw_search_legislation` is
+**No MCP client in this plugin covers state legislatures.** `case-law-search_search_legislation` is
 Congress.gov (federal only). Refreshing §2.3/§2.4 requires `web_search` against public trackers
 (SRM360, GeoLawWatch, BillTrack50, LegiScan) or, once built, the state-legislature bill tracker
 skill referenced in gap #4 of the source research doc — that skill does not exist yet as of this
@@ -139,7 +139,7 @@ writing; this reference file's state coverage is a snapshot, not a live feed.
 ## 6. Monitoring checklist (refresh cadence)
 
 - [ ] Re-run `web_search` against SRM360 (`srm360.org/us-bans/`) and GeoLawWatch (`geolawwatch.com/summary`) at least **quarterly** for the US state count and any newly enacted bans
-- [ ] Check Congress.gov (`westlaw_search_legislation`) for H.R. 4403 status changes and any new federal bill filings
+- [ ] Check Congress.gov (`case-law-search_search_legislation`) for H.R. 4403 status changes and any new federal bill filings
 - [ ] Check Council of the EU document register for any successor to ST-8417-2026-INIT that upgrades from political statement to a Commission legislative proposal
 - [ ] Re-verify Louisiana Act 95's penalty provision and HB 608's final disposition (both flagged unresolved above)
 - [ ] Re-verify Montana SB473 and Texas SB1154 gubernatorial-signature status (both flagged unconfirmed above)

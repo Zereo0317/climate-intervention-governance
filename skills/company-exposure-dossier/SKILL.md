@@ -8,14 +8,14 @@ description: >
   opinion on the company's exposure.
 argument-hint: '[company name] or [company name + jurisdiction of incorporation]'
 tools:
-  - westlaw_search_sec_filings
-  - westlaw_get_sec_filing
-  - westlaw_sec_full_text_search
-  - westlaw_search_regulations
-  - westlaw_search_eu_law
-  - westlaw_classic_search
-  - westlaw_search_cases
-  - westlaw_search_lobbying_disclosures
+  - case-law-search_search_sec_filings
+  - case-law-search_get_sec_filing
+  - case-law-search_sec_full_text_search
+  - case-law-search_search_regulations
+  - case-law-search_search_eu_law
+  - case-law-search
+  - case-law-search_search_cases
+  - case-law-search_search_lobbying_disclosures
   - web_search
 categories:
   - research
@@ -27,7 +27,7 @@ version: 0.1.0
 
 Produces a repeatable "geoengineering-company dossier": regulatory/legal action status, lobbying activity, funding/cap-table, permit/field-test status, and employee/whistleblower signal — each fact routed to its best free or connected source, tagged for confidence, and citation-verified before it reaches the user. This is an intelligence product, not a legal opinion: it tells you what is publicly known and how well-corroborated it is, not whether the company has committed a violation. Once the facts are gathered, a three-perspective adversarial synthesis — Advocate, Adversary, Judicial Analyst — stress-tests that same evidence from both directions before the dossier is written, so the output doesn't just inherit whichever side's sources happened to surface first.
 
-> **Tool-name note (resolved):** `westlaw_search_lobbying_disclosures` is confirmed as the registered tool name for the LDA.gov client (`lda_gov.py`), following the existing `westlaw_search_sec_filings` / `westlaw_get_sec_filing` naming pattern — the assumption in this skill's `tools:` list and Section B of the routing table below matched what the registration pass actually wired into `server.py`; no change was needed. A companion `westlaw_get_lobbying_filing` tool is also available for fetching a single filing by UUID.
+> **Tool-name note (resolved):** `case-law-search_search_lobbying_disclosures` is confirmed as the registered tool name for the LDA.gov client (`lda_gov.py`), following the existing `case-law-search_search_sec_filings` / `case-law-search_get_sec_filing` naming pattern — the assumption in this skill's `tools:` list and Section B of the routing table below matched what the registration pass actually wired into `server.py`; no change was needed. A companion `case-law-search_get_lobbying_filing` tool is also available for fetching a single filing by UUID.
 
 ## RESEARCH NOTES — NOT LEGAL ADVICE
 
@@ -71,11 +71,11 @@ Every claim in the dossier carries `[provenance-tag][confidence-tag]`, e.g. `[we
 
    | Dossier facet | Primary tool/skill | Fallback |
    |---|---|---|
-   | A. Litigation / government investigations | `westlaw_search_cases`, `westlaw_classic_search` | web_search (news, court-record aggregators) |
+   | A. Litigation / government investigations | `case-law-search_search_cases`, `case-law-search` | web_search (news, court-record aggregators) |
    | A. National permitting / field-test approval or denial | `/climate-intervention-governance:permitting-scanner` (sibling skill, built in this run) | web_search (national environmental-agency permit portals) |
    | A. Multilateral-instrument applicability (CBD moratorium, ENMOD, London Protocol) | `/climate-intervention-governance:multilateral-instrument-tracker` (sibling skill, built in this run) | web_search |
-   | B. US federal lobbying disclosures (LD-1/LD-2) | `westlaw_search_lobbying_disclosures` (LDA.gov client, built in this run — see tool-name note above) | web_search (lda.senate.gov manual search, opensecrets.org) |
-   | C. Funding / cap table (US private company) | `westlaw_sec_full_text_search` / `westlaw_search_sec_filings` for **Form D** exempt-offering notices (discloses raise amount, exemption type, related persons — not valuation or full cap table) | web_search (Crunchbase company profile, press releases, PitchBook mentions in press) |
+   | B. US federal lobbying disclosures (LD-1/LD-2) | `case-law-search_search_lobbying_disclosures` (LDA.gov client, built in this run — see tool-name note above) | web_search (lda.senate.gov manual search, opensecrets.org) |
+   | C. Funding / cap table (US private company) | `case-law-search_sec_full_text_search` / `case-law-search_search_sec_filings` for **Form D** exempt-offering notices (discloses raise amount, exemption type, related persons — not valuation or full cap table) | web_search (Crunchbase company profile, press releases, PitchBook mentions in press) |
    | C. Corporate registry status (Delaware or other) | web_search (Delaware Division of Corporations entity search, OpenCorporates.com) | note as manual-lookup-required if no free hit — do not fabricate a file number |
    | D. Permit / field-test status | same as A (permitting-scanner) — cross-reference, don't re-research | — |
    | E. Employee headcount trend / departures / whistleblower signal | web_search (news, public LinkedIn headcount figures, NGO campaign trackers, Glassdoor/Blind mentions) | none — this facet is web-search-only by nature; expect mostly `[S]` or absence-of-evidence results |
@@ -142,7 +142,7 @@ Every claim in the dossier carries `[provenance-tag][confidence-tag]`, e.g. `[we
 
 12. **Offer next steps:**
     > **What next?**
-    > 1. **Deep dive** — full case-law/filing pull on any single claim in the inventory (routes to `/cross-border-wealth:case-research` for opinions, `westlaw_get_sec_filing` for filings)
+    > 1. **Deep dive** — full case-law/filing pull on any single claim in the inventory (routes to `/cross-border-wealth:case-research` for opinions, `case-law-search_get_sec_filing` for filings)
     > 2. **Re-run a facet** — re-check one facet only (e.g., just lobbying) for a currency refresh
     > 3. **Monitor** — set up recurring re-checks for this company (feeds an Agent Subscription if connected)
     > 4. **Compare** — run the same dossier on a second company for a side-by-side

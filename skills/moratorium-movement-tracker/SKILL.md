@@ -11,8 +11,8 @@ description: >
   activity by SRM-adjacent entities.
 argument-hint: '["refresh" | "compare camps" | "signatory delta" | stakeholder or company name]'
 tools:
-  - westlaw_search_lobbying_disclosures
-  - westlaw_get_lobbying_filing
+  - case-law-search_search_lobbying_disclosures
+  - case-law-search_get_lobbying_filing
   - web_search
   - web_fetch
 categories:
@@ -148,9 +148,9 @@ the nearest camp if their actual statements don't match.
    `lda_gov` client (`westlaw-mcp/westlaw_mcp/clients/lda_gov.py`,
    `search_filings(client_name=..., registrant_name=...)`), now registered
    in `server.py` as:
-   - `westlaw_search_lobbying_disclosures` / `westlaw_get_lobbying_filing` /
-     `westlaw_get_lobbying_filing_types` — confirmed registered (registration
-     pass; verified via import + `westlaw_health_check`'s `lda_gov` entry).
+   - `case-law-search_search_lobbying_disclosures` / `case-law-search_get_lobbying_filing` /
+     `case-law-search_get_lobbying_filing_types` — confirmed registered (registration
+     pass; verified via import + `case-law-search_health_check`'s `lda_gov` entry).
      Prefer these tools first.
    - **Fallback (always available, no registration needed):** `web_fetch`
      `https://lda.senate.gov/api/v1/filings/?client_name=<company>` directly —

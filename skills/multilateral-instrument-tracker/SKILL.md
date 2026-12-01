@@ -12,9 +12,9 @@ argument-hint: '[instrument name | activity type | "full applicability scan" | "
 tools:
   - web_search
   - web_fetch
-  - westlaw_search_eu_law
-  - westlaw_unified_search
-  - westlaw_search_cbd_decisions
+  - case-law-search_search_eu_law
+  - case-law-search_unified_search
+  - case-law-search_search_cbd_decisions
 categories:
   - treaty-applicability
   - compliance
@@ -60,7 +60,7 @@ underlying sources support; it does not, and cannot, adjudicate a live legal dis
    fresh web search for (a) anything the tracker flags as needing re-verification, or (b) a query
    the tracker doesn't cover.
 
-   For the CBD instrument specifically, `westlaw_search_cbd_decisions` (shared westlaw-mcp
+   For the CBD instrument specifically, `case-law-search_search_cbd_decisions` (shared westlaw-mcp
    server) can now fetch verified metadata + a direct PDF link for a *known* decision id
    (currently `X/33` and `XIII/14` -- the two geoengineering-moratorium decisions) straight from
    cbd.int, which is faster and more reliable than reading a web-search snippet. Use it to

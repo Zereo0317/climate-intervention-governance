@@ -4,7 +4,7 @@ model: haiku
 tools:
   - Read
   - WebFetch
-  - westlaw_search_lobbying_disclosures
+  - case-law-search_search_lobbying_disclosures
 output_schema:
   type: object
   properties:
@@ -27,4 +27,4 @@ output_schema:
           filing_document_url: { type: string }
     note:
       type: string
-      description: Set if westlaw_search_lobbying_disclosures is not yet registered and the WebFetch fallback against lda.senate.gov/api/v1/filings/ was used instead
+      description: Set if case-law-search_search_lobbying_disclosures is not yet registered and the WebFetch fallback against lda.senate.gov/api/v1/filings/ was used instead

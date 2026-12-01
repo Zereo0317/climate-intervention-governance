@@ -52,7 +52,7 @@ modeled on this pattern.
 - **Holland & Knight lobbying lapse — core story verified** by two independent outlets (E&E News, Politico Pro, reporting Nov 5 2025): an LD-1/LD-2 lobbying-disclosure filing was missed, described by the parties as a "clerical error." `[web search][V — two independent outlets on the fact of the lapse itself]`
 - **The commonly cited $260,000–$370,000 fee figure could NOT be re-verified in the source research pass.** This is stated here exactly as the source flagged it: **do not quote this figure externally without a direct `lda.senate.gov` filing search first.** `[web search][S — figure reported but not independently re-confirmed against the primary LDA filing]`
 - **No FARA (Foreign Agents Registration Act) filing found.** This reads as a standard domestic lobbying-disclosure lapse, not a foreign-agent matter — but this is an absence-of-evidence finding, not a certified clearance. `[web search][S]`
-- **Live-tool note:** a production dossier run on this facet would route through `westlaw_search_lobbying_disclosures` (LDA.gov client) to attempt the direct fee re-verification the source research recommended but did not itself complete.
+- **Live-tool note:** a production dossier run on this facet would route through `case-law-search_search_lobbying_disclosures` (LDA.gov client) to attempt the direct fee re-verification the source research recommended but did not itself complete.
 
 ## 4. C. Funding & cap table
 
@@ -105,7 +105,7 @@ modeled on this pattern.
 ## 9. Reviewer note
 
 > **⚠️ Reviewer note**
-> - **Sources:** web search only, source research pass dated 2026-07-21 — no MCP/Westlaw tool calls were made in that pass; a live `/company-exposure-dossier` run would additionally route through `permitting-scanner`, `multilateral-instrument-tracker`, `westlaw_search_lobbying_disclosures`, and `westlaw_sec_full_text_search` per the skill's routing table
+> - **Sources:** web search only, source research pass dated 2026-07-21 — no MCP/case-law-search tool calls were made in that pass; a live `/company-exposure-dossier` run would additionally route through `permitting-scanner`, `multilateral-instrument-tracker`, `case-law-search_search_lobbying_disclosures`, and `case-law-search_sec_full_text_search` per the skill's routing table
 > - **Facets covered:** A–E (all five) · **Facets with no corroborated findings:** litigation/investigation (A), field-test permits (D), whistleblower signal (E) — each a genuine absence-of-evidence result, not a gap in the research
 > - **Confidence mix:** 3 `[V]` / 7 `[S]` / 1 `[D]` / 0 `[I]`
 > - **Naming collisions flagged:** "KICS" (Kestrel Institute for Climate Strategy vs. Keystone Institute for Climate Solutions); "Halcyon Aerosol Systems" vs. "Halcyon Solar Energy" (HALCX)

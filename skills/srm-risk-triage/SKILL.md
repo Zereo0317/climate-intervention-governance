@@ -12,9 +12,9 @@ description: >
   regime-specific deep dive.
 argument-hint: '[project/activity description | "triage Halcyon Aerosol Systems" | "full triage"]'
 tools:
-  - westlaw_search_legislation
-  - westlaw_search_cases
-  - westlaw_search_regulations
+  - case-law-search_search_legislation
+  - case-law-search_search_cases
+  - case-law-search_search_regulations
   - web_search
 categories:
   - risk-classification

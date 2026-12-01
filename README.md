@@ -27,7 +27,7 @@
 
   [![License: MIT](https://img.shields.io/badge/license-MIT-00C586.svg)](LICENSE)
   [![Skills](https://img.shields.io/badge/skills-12-4c1.svg)](skills/)
-  [![Status](https://img.shields.io/badge/status-private--research--tool-lightgrey.svg)](#community--support)
+  [![Status](https://img.shields.io/badge/status-research_prototype-lightgrey.svg)](#community--support)
   [![Posture](https://img.shields.io/badge/posture-neutral%2Fnon--advocacy-orange.svg)](CLAUDE.md)
 
 </div>
@@ -179,7 +179,7 @@ This plugin's native fit. Beyond the 12 skills above, it ships:
   signatory growth, NGO position-statement shifts across the three advocacy camps, and
   federal lobbying-disclosure activity via four `haiku`-model subagents (`signatory-
   tracker`, `position-statement-watcher`, `lobbying-scanner`, `movement-alerter`). One
-  subagent's tool list includes `westlaw_search_lobbying_disclosures` alongside
+  subagent's tool list includes `case-law-search_search_lobbying_disclosures` alongside
   `WebFetch` — until the MCP placeholder below is resolved, it runs on the `WebFetch`
   fallback only.
 
@@ -290,7 +290,7 @@ Four servers in [`.mcp.json`](.mcp.json) are live standard MCP servers (see the 
 working servers — pointing either at a broken path or a silently-wrong URL would be worse
 than being upfront that they aren't wired in yet.
 
-**Westlaw Classic** — the shared legal-research wrapper (CourtListener, Congress.gov,
+**case-law-search** — the shared legal-research wrapper (CourtListener, Congress.gov,
 Federal Register, eCFR, EUR-Lex, SEC EDGAR, LegiScan, Senate LDA, ICJ archive) — is
 **not currently wired in**, and `.mcp.json` says so explicitly via a
 `_PLACEHOLDER_westlaw_classic` documentation key.

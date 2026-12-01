@@ -310,7 +310,7 @@ All regulatory claims in this domain are verified via, in priority order:
    state-level bans and CBD-adjacent political statements move faster than any training
    cutoff.
 4. Cross-reference against `references/guardrails.md` confidence-tagging discipline.
-5. Legal research via the shared Westlaw MCP (CourtListener / Congress.gov / Federal
+5. Legal research via the shared case-law-search MCP (CourtListener / Congress.gov / Federal
    Register / eCFR / EUR-Lex) for case law, federal bills, or EU developments.
 
 **Every data point carries two tags: a source tag and a confidence tag.**
